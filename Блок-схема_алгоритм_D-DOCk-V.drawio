@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-17T10:30:00.000Z" agent="Cursor" version="22.1.0" type="device">
+  <diagram id="algo-d-dock-v" name="Algorithm D-DOCk-V">
+    <mxGraphModel dx="1000" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1500" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Начало" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="Ввод координат узлов P0...P5&#xa;(маршрут D - DOCk - V),&#xa;v_max = 0,5 м/с, a_max = 0,5 м/с²,&#xa;параметров робота" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="init" value="Инициализация начальных условий:&#xa;k := 1; t := 0; S := 0; E := 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="250" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="segment" value="Выбор отрезка маршрута k;&#xa;расчёт длины L_k и времени прохождения&#xa;T_k = L_k / v_max + t_r" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="350" width="380" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="integrate" value="Интегрирование движения на отрезке k&#xa;(разгон - равномерно - торможение, dt = 0,02 с);&#xa;расчёт X, Y, S, v, a, F, n, M, P, E" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="230" y="470" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dock_check" value="k = 3?&#xa;(точка DOCk)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="330" y="590" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="dock_stop" value="Остановка в DOCk (v = 0),&#xa;выдержка паузы dt_Dock = 3,0 с&#xa;(этап 7)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="600" y="605" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="continue_check" value="k &lt; 5?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="340" y="740" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="turn" value="Поворот в узле P_k&#xa;(смена направления),&#xa;переход: k := k + 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="745" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="finish_stop" value="Остановка в помещении V (v = 0),&#xa;завершение маршрута D - DOCk - V&#xa;(этап 8)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="880" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="output" value="Вывод графиков X, Y, S, v, a, state,&#xa;n, M, P, E и итогов расчёта" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=13;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1000" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Конец" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=16;fontFamily=Arial;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1110" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Узлы маршрута (вариант N5, D-DOCk-V):&#xa;P0 = D (старт) - P1 - P2 - P3 = DOCk - P4 - P5 = V (финиш)&#xa;Длины отрезков: 1,25; 10; 4,25; пауза 3 с; 1,5; 2,5 (сумма 19,5 м)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#000000;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1200" width="820" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="start" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="input" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="init" target="segment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="segment" target="integrate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="integrate" target="dock_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dock_check" target="dock_stop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dock_check" target="continue_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dock_stop" target="turn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Да" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="continue_check" target="turn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="turn" target="segment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="785" />
+              <mxPoint x="920" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Нет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="continue_check" target="finish_stop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="finish_stop" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;endArrow=classic;fontFamily=Arial;" edge="1" parent="1" source="output" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
